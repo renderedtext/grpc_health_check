@@ -1,3 +1,3 @@
-use Mix.Config
+import Config
 
 config :grpc_health_check, verbose_log: false

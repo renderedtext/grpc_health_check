@@ -1,0 +1,24 @@
+version: "v1.0"
+name: Test pipeline
+agent:
+  machine:
+    type: e2-standard-2
+    os_image: ubuntu2204
+
+blocks:
+  - name: "Stage 1"
+    task:
+      prologue:
+        commands:
+          - checkout
+      jobs:
+        - name: Unit tests
+          matrix:
+            - env_var: ELIXIR_IMAGE
+              values:
+                - elixir:1.12.3-otp-24
+                - elixir:1.16.3-otp-24
+                - elixir:1.20.5-otp-28
+                - elixir:1.20.5-otp-29
+          commands:
+            - make test
